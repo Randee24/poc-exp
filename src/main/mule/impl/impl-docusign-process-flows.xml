@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="impl-docusign-process-callback-subflow" doc:id="97bc0fe0-a96d-4b11-ac76-37b04d4319fe" >
+		<logger level="INFO" doc:name="[START] - [Implementation Docusign Callback]" doc:id="6c594b57-f4b0-4b1a-a259-fe0d2774e8b1" message="[START] - [Implementation Docusign Callback] - [#[correlationId]] - [#[payload]]" />
+		<ee:transform doc:name="JSON Payload" doc:id="fe54a867-b7b2-4242-a4c2-d94919f372aa" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"envelopeId": payload.data.envelopeId,
+	"envelopeStatus": payload.data.envelopeSummary.status
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<flow-ref doc:name="poc-services-proc-docusign-callback-post-subflow" doc:id="4dbb00d6-1940-4baa-87af-0ba1b7d66314" name="poc-services-proc-docusign-callback-post-subflow" />
+		<logger level="INFO" doc:name="[END] - [Implementation Docusign Callback]" doc:id="059fa793-4bb6-4dab-9b34-842e19578ae9" message="[END] - [Implementation Docusign Callback] - [#[correlationId]] - [#[payload]]" />
+	</sub-flow>
+</mule>

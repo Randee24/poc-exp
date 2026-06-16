@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="impl-opportunities-process-create-subflow" doc:id="e22e0340-88d9-4355-b0dd-c986767b90cd" >
+		<logger level="INFO" doc:name="[START] - [Implementation Create Opportunity]" doc:id="21e63a02-7776-4de0-af9f-e7d966839d47" message="[START] - [Implementation Create Opportunity] - [#[correlationId]] - [#[payload]]"/>
+		<flow-ref doc:name="poc-services-proc-opportunities-post-subflow" doc:id="9255e3fb-f2c4-4355-ab37-b6d08ee1b0f9" name="poc-services-proc-opportunities-post-subflow"/>
+		<logger level="INFO" doc:name="[END] - [Implementation Create Opportunity]" doc:id="da3be564-6ea0-488b-aa69-0e7aaea6d01d" message="[END] - [Implementation Create Opportunity] - [#[correlationId]] - [#[payload]]" />
+	</sub-flow>
+	<sub-flow name="impl-opportunities-process-update-subflow" doc:id="bf5de0ce-e9a7-4a7b-b809-dddcf621efa0" >
+		<logger level="INFO" doc:name="[START] - [Implementation Update Opportunity]" doc:id="7c0133da-1d28-457f-b69a-5e7e2ac00a3d" message="[START] - [Implementation Update Opportunity] - [#[correlationId]] - [#[payload]]" />
+		<ee:transform doc:name="vars opportunityId" doc:id="7b0c6c17-3513-461d-94a8-00de9aaa51cb" >
+			<ee:message >
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="opportunityId" ><![CDATA[%dw 2.0
+output application/json
+---
+attributes.uriParams.opportunityId]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<flow-ref doc:name="poc-services-proc-opportunities-patch-subflow" doc:id="b11359e7-2ab9-449f-bfb7-3a09d8a86736" name="poc-services-proc-opportunities-patch-subflow" />
+		<logger level="INFO" doc:name="[END] - [Implementation Update Opportunity]" doc:id="8f5c5331-9423-4292-957a-f01929477e01" message="[END] - [Implementation Update Opportunity] - [#[correlationId]] - [#[payload]]" />
+	</sub-flow>
+</mule>

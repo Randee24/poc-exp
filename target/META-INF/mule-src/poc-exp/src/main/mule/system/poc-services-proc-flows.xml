@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<sub-flow name="poc-services-proc-accounts-post-subflow" doc:id="2b39aa72-8df0-4ec0-ad1f-7c2c726a4c6e" >
+		<logger level="INFO" doc:name="[BEFORE] - [POST /accounts]" doc:id="64fb755c-9a07-4f42-afa2-871b539bee99" message="[BEFORE] - [POST /accounts] - [#[correlationId]] - [#[payload]]"/>
+		<http:request doc:name="Request POST /accounts" doc:id="b180e134-fc56-4309-b7e8-0d0841e2e290" config-ref="HTTP_Request_config_POC_Services_Proc" method="POST" path="${poc-services-proc.http.endpoints.accounts.create}"/>
+		<logger level="INFO" doc:name="[AFTER] - [POST /accounts]" doc:id="d6de2487-d807-47b7-93f7-c695ed58e3ca" message="[AFTER] - [POST /accounts] - [#[correlationId]] - [#[payload]]" />
+	</sub-flow>
+	<sub-flow name="poc-services-proc-opportunities-post-subflow" doc:id="4174a8ce-4be8-402b-b996-824668e7d28e" >
+		<logger level="INFO" doc:name="[BEFORE] - [POST /opportunities]" doc:id="327a069e-259a-439b-a787-b2417f54ed13" message="[BEFORE] - [POST /opportunities] - [#[correlationId]] - [#[payload]]" />
+		<http:request doc:name="Request POST /opportunity" doc:id="49f1608a-debb-4acb-aaf6-6914d9d31289" config-ref="HTTP_Request_config_POC_Services_Proc" method="POST" path="${poc-services-proc.http.endpoints.opportunity.create}"/>
+		<logger level="INFO" doc:name="[AFTER] - [POST /opportunities]" doc:id="591d0418-8bd3-4a9f-86b3-2604a752823b" message="[AFTER] - [POST /opportunities] - [#[correlationId]] - [#[payload]]" />
+	</sub-flow>
+	<sub-flow name="poc-services-proc-opportunities-patch-subflow" doc:id="f6f478eb-b135-4116-a736-f37b7d0e316d" >
+		<logger level="INFO" doc:name="[BEFORE] - [PATCH /opportunities/{opportunityId}]" doc:id="88ff5bc6-343c-4b7e-aa64-78c877c5fb4e" message="[BEFORE] - [PATCH /opportunities/{opportunityId}] - [#[correlationId]] - [#[vars.opportunityId]]" />
+		<http:request doc:name="Request PATCH /opportunity" doc:id="d4b3a1f7-8546-4711-83cb-cc84490c1ad8" config-ref="HTTP_Request_config_POC_Services_Proc" method="PATCH" path="${poc-services-proc.http.endpoints.opportunity.update}" >
+			<http:uri-params ><![CDATA[#[output application/java
+---
+{
+	"opportunityId" : vars.opportunityId
+}]]]></http:uri-params>
+		</http:request>
+		<logger level="INFO" doc:name="[AFTER] - [PATCH /opportunities/{opportunityId}]" doc:id="a4a0dd56-f771-4e7e-b7e1-982a8aec8b4a" message="[AFTER] - [PATCH /opportunities/{opportunityId}] - [#[correlationId]] - [#[payload]]" />
+	</sub-flow>
+	<sub-flow name="poc-services-proc-docusign-callback-post-subflow" doc:id="fc40908e-03c0-4e64-a6a4-0a484295353f" >
+		<logger level="INFO" doc:name="[BEFORE] - [POST /docusign/callback]" doc:id="27eccfcb-a0c9-4ca7-b4a3-93eef82610f0" message="[BEFORE] - [POST /docusign/callback] - [#[correlationId]] - [#[payload]]" />
+		<http:request doc:name="Request POST /docusign/callback" doc:id="720ae2e5-0a2f-4408-81ed-d68af5ca2dab" config-ref="HTTP_Request_config_POC_Services_Proc" method="POST" path="${poc-services-proc.http.endpoints.docusign.callback}" >
+		</http:request>
+		<logger level="INFO" doc:name="[AFTER] - [POST /docusign/callback]" doc:id="dfb66390-958a-4dae-a7b7-a57cc468b7ce" message="[AFTER] - [POST /docusign/callback] - [#[correlationId]] - [#[payload]]" />
+	</sub-flow>
+</mule>

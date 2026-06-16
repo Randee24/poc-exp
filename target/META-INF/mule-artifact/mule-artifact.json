@@ -1,0 +1,46 @@
+{
+  "configs": [
+    "poc-exp.xml",
+    "system/poc-services-proc-flows.xml",
+    "impl/impl-accounts-process-flows.xml",
+    "impl/impl-opportunities-process-flows.xml",
+    "common/global.xml",
+    "impl/impl-docusign-process-flows.xml"
+  ],
+  "secureProperties": [],
+  "supportedJavaVersions": [],
+  "redeploymentEnabled": true,
+  "name": "com.mycompany:poc-exp:1.1.7-SNAPSHOT",
+  "minMuleVersion": "4.10.0",
+  "requiredProduct": "MULE_EE",
+  "classLoaderModelLoaderDescriptor": {
+    "id": "mule",
+    "attributes": {
+      "exportedPackages": [],
+      "exportedResources": [
+        "log4j2.xml",
+        "impl/impl-docusign-process-flows.xml",
+        "impl/impl-opportunities-process-flows.xml",
+        "impl/impl-accounts-process-flows.xml",
+        "config/global-config.yaml",
+        "config/secure/DEV-secure-config.yaml",
+        "config/secure/PROD-secure-config.yaml",
+        "config/secure/UAT-secure-config.yaml",
+        "config/PROD-config.yaml",
+        "config/DEV-config.yaml",
+        "config/UAT-config.yaml",
+        "application-types.xml",
+        "poc-exp.xml",
+        "system/poc-services-proc-flows.xml",
+        "common/global.xml"
+      ]
+    }
+  },
+  "bundleDescriptorLoader": {
+    "id": "mule",
+    "attributes": {}
+  },
+  "javaSpecificationVersions": [
+    "17"
+  ]
+}

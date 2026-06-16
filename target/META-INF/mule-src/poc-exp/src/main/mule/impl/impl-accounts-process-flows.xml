@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd">
+	<sub-flow name="impl-accounts-process-post-subflow" doc:id="c84dc0b2-e4fa-4b3e-b0d3-5aae9e5bf01d" >
+		<logger level="INFO" doc:name="[START] - [Implementation Create Account]" doc:id="9369c737-69a8-4f95-beb4-5e0fee00b4f9" message="[START] - [Implementation Create Account] - [#[correlationId]] - [#[payload]]"/>
+		<flow-ref doc:name="poc-services-proc-accounts-post-subflow" doc:id="b627f815-ec9d-4044-8f5c-ab7e7393834e" name="poc-services-proc-accounts-post-subflow"/>
+		<logger level="INFO" doc:name="[END] - [Implementation Create Account]" doc:id="780a6779-c480-4948-b8f6-8469ca80a3a3" message="[END] - [Implementation Create Account] - [#[correlationId]] - [#[payload]]" />
+	</sub-flow>
+</mule>

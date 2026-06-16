@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:api-gateway="http://www.mulesoft.org/schema/mule/api-gateway" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/api-gateway http://www.mulesoft.org/schema/mule/api-gateway/current/mule-api-gateway.xsd">
+	<configuration-properties doc:name="Configuration properties" doc:id="6859573d-2f09-42ce-b222-fe6b10544cea" file="config/${env}-config.yaml" />
+	<secure-properties:config name="Secure_Properties_Config" doc:name="Secure Properties Config" doc:id="ea419bf7-670f-4f00-aa98-e9381c5233f3" file="config/secure/${env}-secure-config.yaml" key="${key}" >
+		<secure-properties:encrypt algorithm="Blowfish" />
+	</secure-properties:config>
+	<http:request-config name="HTTP_Request_config_POC_Services_Proc" doc:name="HTTP Request config" doc:id="208518ea-d2bf-4e69-a601-bc0b723997ba" basePath="${poc-services-proc.http.basePath}" >
+		<http:request-connection host="${poc-services-proc.http.host}" port="${poc-services-proc.http.port}" protocol="HTTPS">
+			<reconnection >
+				<reconnect frequency="5000" count="3" blocking="false"/>
+			</reconnection>
+		</http:request-connection>
+		<http:default-headers >
+			<http:default-header key="client_id" value="${secure::poc-services-proc.clientId}" />
+			<http:default-header key="client_secret" value="${secure::poc-services-proc.clientSecret}" />
+		</http:default-headers>
+	</http:request-config>
+</mule>

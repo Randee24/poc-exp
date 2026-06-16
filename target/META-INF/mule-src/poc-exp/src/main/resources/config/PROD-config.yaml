@@ -1,0 +1,30 @@
+
+http:
+  port: "8081"
+  host: "0.0.0.0"
+  basePath: "/api"
+
+app.name: "poc-exp"
+app.version: "v1"
+
+api:
+  id: ""
+
+poc-services-proc:
+  http: 
+    host: "PLACEHOLDER"
+    port: "8081"
+    basePath: "/api"
+    endpoints:
+      accounts:
+        create: "/accounts"
+      opportunity:
+        create: "/opportunities"
+        update: "/opportunities/{opportunityId}"
+      docusign:
+        callback: "/docusign/callback"
+
+    
+    
+    
+        
